@@ -1,5 +1,7 @@
 # Image to TIFF Converter
 
+![Proteus the shape-changing sea god, beside a pixel-art stack of images](.github/banner.webp)
+
 A simple cross-platform CLI tool to convert PNG and JPEG images to TIFF format without quality loss.
 
 ## Features
