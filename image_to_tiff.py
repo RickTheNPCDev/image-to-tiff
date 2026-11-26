@@ -24,22 +24,17 @@ def convert_to_tiff(input_path, output_path):
     """
     try:
         with Image.open(input_path) as img:
-            # Preserve original color mode and metadata
-            # For PNG: preserves transparency if present
-            # For JPEG: preserves color profile
-            
-            # Convert RGBA to RGB if saving without alpha channel support
-            if img.mode == 'RGBA':
-                # Keep RGBA for TIFF (supports transparency)
-                img.save(output_path, format='TIFF', compression='none')
-            elif img.mode == 'P':
-                # Convert palette images to RGB
-                img = img.convert('RGB')
-                img.save(output_path, format='TIFF', compression='none')
-            else:
-                # Save as-is for other modes
-                img.save(output_path, format='TIFF', compression='none')
-            
+            # TIFF keeps every mode, alpha included. Only two cases need a conversion:
+            # a palette image becomes RGB, or RGBA when it has a transparent colour,
+            # and a PNG with a tRNS colour key (L or RGB plus `transparency`) gets a
+            # real alpha channel, since TIFF has no colour key.
+            has_key = 'transparency' in img.info
+            if img.mode in ('P', 'PA'):
+                img = img.convert('RGBA' if has_key or img.mode == 'PA' else 'RGB')
+            elif has_key and img.mode in ('L', 'RGB'):
+                img = img.convert('LA' if img.mode == 'L' else 'RGBA')
+            img.save(output_path, format='TIFF', compression='none')
+
         return True
     except Exception as e:
         print(f"❌ Error converting {input_path.name}: {str(e)}")

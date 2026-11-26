@@ -17,7 +17,7 @@ A simple cross-platform CLI tool to convert PNG and JPEG images to TIFF format w
 ## Installation
 
 ### Prerequisites
-- Python 3.7 or higher
+- Python 3.11 or higher (Pillow 13 needs it)
 
 ### Setup
 
@@ -139,4 +139,4 @@ Move the script to a folder in your PATH to run it from anywhere.
 
 ## License
 
-Free to use for any purpose.
+MIT. Use it, fork it, sell it. See `LICENSE`.
